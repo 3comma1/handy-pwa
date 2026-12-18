@@ -2,7 +2,7 @@
 // App-Shell für die installierbare PWA. Das Sprachmodell liegt bewusst in einem
 // eigenen Cache (handy-web-model-v1) und wird von js/vendor/modelstore.js verwaltet.
 
-const SHELL = 'handy-web-shell-v4';
+const SHELL = 'handy-web-shell-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -25,8 +25,8 @@ const ASSETS = [
   './js/vendor/tokenizer.js',
   './js/vendor/ortlock.js',
   './vendor/ort/ort.webgpu.min.mjs',
-  './vendor/ort/ort-wasm-simd-threaded.asyncify.mjs',
-  './vendor/ort/ort-wasm-simd-threaded.asyncify.wasm',
+  './vendor/ort/ort-wasm-simd-threaded.mjs',
+  './vendor/ort/ort-wasm-simd-threaded.wasm',
   './assets/tokenizer.json',
   './assets/ctc_tokenizer.json',
   './assets/mel_filters.bin',
