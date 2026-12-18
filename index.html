@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Lokale Spracherkennung im Browser – installierbar, offline, ohne Cloud.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Handy Web – lokale Spracherkennung</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🎙</span>
+        <div>
+          <h1>Handy <span>Web</span></h1>
+          <p>Sprache zu Text – lokal im Browser</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn ghost" hidden>Installieren</button>
+        <button id="settingsBtn" class="btn icon" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+      </div>
+    </header>
+
+    <section id="modelCard" class="card model-card" aria-live="polite">
+      <div class="model-head">
+        <span class="model-dot" id="modelDot"></span>
+        <div class="model-text">
+          <strong id="modelTitle">Sprachmodell wird geprüft …</strong>
+          <span id="modelDetails">Cohere Transcribe 2 Nano · 4-Bit-ONNX</span>
+        </div>
+        <span class="badge" id="modelBadge">–</span>
+      </div>
+      <div class="progress" id="modelProgressBox" hidden>
+        <div class="progress-bar"><div id="modelBar"></div></div>
+        <span id="modelProgress">0 MB</span>
+      </div>
+      <div class="model-actions">
+        <button id="downloadBtn" class="btn primary" hidden>Jetzt herunterladen</button>
+        <button id="cancelBtn" class="btn ghost" hidden>Abbrechen</button>
+      </div>
+    </section>
+
+    <main class="card recorder-card">
+      <p class="eyebrow">Diktat</p>
+      <h2 id="status">Bereit</h2>
+      <button id="recordBtn" class="record-btn" disabled>
+        <span class="record-icon" aria-hidden="true">●</span>
+        <span id="recordLabel">Modell wird geladen …</span>
+      </button>
+      <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+      <div class="recorder-meta">
+        <span id="timer">00:00</span>
+        <span id="hotkeyHint"></span>
+      </div>
+      <p class="hint" id="hint">Aufnahme halten, sprechen, loslassen – der Text erscheint unten.</p>
+    </main>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Transkript</h2>
+        <button id="copyBtn" class="btn small" disabled>Kopieren</button>
+      </div>
+      <textarea id="result" rows="5" placeholder="Der erkannte Text erscheint hier …" spellcheck="false"></textarea>
+      <p class="hint">Der Text bleibt auf deinem Gerät. Ein automatisches Einfügen in andere Programme ist im Browser nicht möglich – nutze „Kopieren“.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Verlauf</h2>
+        <button id="clearHistoryBtn" class="btn small ghost">Leeren</button>
+      </div>
+      <ol id="historyList" class="history"><li class="empty">Noch keine Aufnahmen.</li></ol>
+    </section>
+
+    <footer>
+      Unoffizielle Browser-Adaption von Handy · Engine: Earshot (Apache-2.0) · Modell: CohereLabs (Apache-2.0)<br>
+      100 % lokal – keine Cloud, keine Telemetrie.
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog" class="settings">
+    <form method="dialog">
+      <div class="section-head"><h2>Einstellungen</h2><button class="btn icon" value="close" aria-label="Schließen">✕</button></div>
+      <label>Sprache
+        <select id="languageSelect">
+          <option value="">Automatisch erkennen</option>
+          <option value="de">Deutsch</option>
+          <option value="en">Englisch</option>
+          <option value="fr">Französisch</option>
+          <option value="it">Italienisch</option>
+          <option value="es">Spanisch</option>
+          <option value="pt">Portugiesisch</option>
+          <option value="nl">Niederländisch</option>
+          <option value="pl">Polnisch</option>
+          <option value="el">Griechisch</option>
+          <option value="ar">Arabisch</option>
+          <option value="zh">Chinesisch</option>
+          <option value="ja">Japanisch</option>
+          <option value="ko">Koreanisch</option>
+          <option value="vi">Vietnamesisch</option>
+        </select>
+      </label>
+      <label>Transkriptmodus
+        <select id="modeSelect">
+          <option value="clean">Bereinigt (empfohlen für Diktate)</option>
+          <option value="verbatim">Wörtlich (mit Füllwörtern)</option>
+        </select>
+      </label>
+      <label>Taste für die Aufnahme
+        <select id="hotkeySelect">
+          <option value="space">Leertaste halten (nur in der App)</option>
+          <option value="altm">Alt + M halten (nur in der App)</option>
+          <option value="button">Nur der Aufnahme-Button</option>
+        </select>
+      </label>
+      <p class="hint">Ein globaler Shortcut, der in anderen Programmen funktioniert, ist Browsern nicht erlaubt.</p>
+      <div class="settings-model">
+        <p id="storageInfo">Speicher: –</p>
+        <div class="row">
+          <button type="button" id="redownloadBtn" class="btn small">Modell erneut laden</button>
+          <button type="button" id="deleteModelBtn" class="btn small danger">Modell löschen</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
